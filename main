@@ -1,0 +1,33 @@
+
+use std::time::{SystemTime, UNIX_EPOCH};
+
+fn main() {
+    let words = [
+        "nova", "shadow", "pixel", "cyber",
+        "orbit", "flux", "zenith", "frost",
+        "echo", "astro", "cloud", "nexus",
+        "phantom", "neon", "wolf"
+    ];
+
+    let size = words.len();
+
+    let seed = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos() as usize;
+
+    println!("Random Email Usernames");
+    println!("----------------------");
+
+    for i in 0..20 {
+        let first = (seed.wrapping_add(i * 17)) % size;
+        let second = (seed.wrapping_add(i * 31 + 7)) % size;
+        let number = (seed.wrapping_add(i * 123)) % 9990 + 10;
+
+        println!("{}{}{}@gmail.com",
+            words[first],
+            words[second],
+            number
+        );
+    }
+}
